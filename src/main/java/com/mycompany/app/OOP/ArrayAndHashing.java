@@ -33,6 +33,7 @@ public class ArrayAndHashing {
             System.out.println(pair.getKey() + ":" + pair.getValue());
         }
     }
+// https://leetcode.com/problems/valid-anagram/description/
     public boolean isAnagram(String s, String t) {
         // freq table of S
         Map<Character, Integer> freqTabS = new HashMap<>();
@@ -97,71 +98,121 @@ public class ArrayAndHashing {
         return true;
     }
 
+    // https://leetcode.com/problems/two-sum/
     public int[] twoSum(int[] nums, int target) {
-        Map<Integer, Integer> valueToIndex = new HashMap<>();
-        int index = 0;
-        for (int num : nums) {
-            if (valueToIndex.containsKey(target - num)) {
-                return new int[]{valueToIndex.get(target - num), index};
-            } else {
-                valueToIndex.put(num, index);
+        Map<Integer, Integer> seenValueToIndex = new HashMap<>();
+        for (int index = 0; index < nums.length; index++) {
+            if (!seenValueToIndex.containsKey(target - nums[index])) {
+                seenValueToIndex.put(nums[index], index);
             }
-            index++;
+            else {
+                return new int[]{index, seenValueToIndex.get(target - nums[index])};
+            }
         }
         return null;
     }
 
     public List<List<String>> groupAnagrams(String[] strs) {
-        Map<String, List<String>> dictionary = new HashMap<>();
-        // iterate strs
+        Map<String, List<String>> stringToAnagramGroup = new HashMap<String, List<String>>();
         for (String str : strs) {
-            // for each str, sort its char
-            char[] sortedStrArr = str.toCharArray();
-            Arrays.sort(sortedStrArr);
-            String sortedStr = new String(sortedStrArr);
-            // check if the sorted str is in the hashmap
-            if (dictionary.containsKey(sortedStr)) {
-                // if yes, add it to the existing entry
-                dictionary.get(sortedStr).add(str);
+            char[] charArrayOfStr = str.toCharArray();
+            Arrays.sort(charArrayOfStr);
+            String sortedString = new String(charArrayOfStr);
+            if (stringToAnagramGroup.containsKey(sortedString)) {
+                stringToAnagramGroup.get(sortedString).add(str);
             } else {
-                // else, create new entry
-                List<String> newGroupValues = new ArrayList<>();
-                newGroupValues.add(str);
-                dictionary.put(sortedStr, newGroupValues);
+                List<String> anagramGroup = new ArrayList<>();
+                anagramGroup.add(str);
+                stringToAnagramGroup.put(sortedString,anagramGroup);
             }
         }
-
         List<List<String>> result = new ArrayList<>();
-
-
-        for (Map.Entry<String, List<String>> entry : dictionary.entrySet()) {
-            List<String> newGroupValues = new ArrayList<>();
+        for (Map.Entry<String, List<String>> entry : stringToAnagramGroup.entrySet()) {
+            List<String> anagramGroup = new ArrayList<>();
             for (String str : entry.getValue()) {
-                newGroupValues.add(str);
+                anagramGroup.add(str);
             }
-            result.add(newGroupValues);
+            result.add(anagramGroup);
         }
         return result;
     }
 
 
     public int[] topKFrequent(int[] nums, int k) {
-        // create freqTable
+        // create the freq table
         Map<Integer, Integer> freqTable = new HashMap<>();
         for (int num : nums) {
             freqTable.put(num, freqTable.getOrDefault(num, 0) + 1);
         }
 
-        // put freq inside a priority queue
-        PriorityQueue<Map.Entry<Integer, Integer>> pq = new PriorityQueue<>((a, b) -> a.getValue() - b.getValue());
-        for (Entry entry : freqTable.entrySet()) {
+        // create the Heap/Priority Queue
+        PriorityQueue<Map.Entry<Integer, Integer>> pq = new PriorityQueue<>((e1,e2) -> e1.getValue() - e2.getValue());
+        for (Map.Entry<Integer, Integer> entry : freqTable.entrySet()) {
             pq.add(entry);
         }
 
-        // take out k top element of freqTable
+        // take out the K top element
         int[] result = new int[k];
-        for (int index = 0; index < k; index++) {
+        int index = 0;
+        while (index < k) {
             result[index] = pq.poll().getKey();
+            index = index + 1;
+        }
+        return result;
+    }
+
+
+    // encode decode string
+    // https://neetcode.io/problems/string-encode-and-decode?list=neetcode150
+    public String encode(List<String> strs) {
+        if (strs.size() == 0) {
+            return null;
+        }
+        String encodedString = new String();
+
+        for (int i = 0; i < strs.size(); i++) {
+            encodedString = encodedString + strs.get(i).length() + "_" + strs.get(i);
+        }
+        return encodedString;
+    }
+
+    public List<String> decode(String str) {
+        List<String> result = new ArrayList<>();
+        if (str == null) {
+            return result;
+        }
+        int index = 0;
+        while (index < str.length()) {
+            String wordLengthStr = new String();
+            while (str.charAt(index) !=  '_') {
+                wordLengthStr = wordLengthStr + str.charAt(index);
+                index = index + 1;
+            }
+            int wordLength = Integer.parseInt(wordLengthStr);
+            index = index + 1;
+            String word = new String();
+            int currentWordEnd = index + wordLength;
+            for (; index < currentWordEnd; index++) {
+                word = word + str.charAt(index);
+            }
+            result.add(word);
+        }
+        return result;
+    }
+
+    // product of array except self
+    // https://leetcode.com/problems/product-of-array-except-self/
+    public int[] productExceptSelf(int[] nums) {
+        int[] result = new int[nums.length];
+        int beforeProduct = 1;
+        for (int index = 0; index < nums.length; index++) {
+            result[index] = beforeProduct;
+            beforeProduct = beforeProduct * nums[index];
+        }
+        int afterProduct = 1;
+        for (int index = nums.length - 1; index > -1; index--) {
+            result[index] = result[index] * afterProduct;
+            afterProduct = afterProduct * nums[index];
         }
         return result;
     }

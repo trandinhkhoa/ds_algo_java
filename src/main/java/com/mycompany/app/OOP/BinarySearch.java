@@ -98,4 +98,47 @@ public class BinarySearch {
         return false;
     }
 
+    int minEatingSpeedHelper(int[] piles, int speed) {
+        int timeTaken = 0;
+        for (int height : piles) {
+            timeTaken +=  Math.ceilDiv(height, speed);
+        }
+        return timeTaken;
+    }
+
+    public int minEatingSpeed(int[] piles, int h) {
+        // max speed is max(piles[])
+        // min speed is 1
+        // need to find min speed that can eat everything within h hours
+        int min = 1;
+        int max = piles[0];
+        for (int num : piles) {
+            if (num > max) {
+                max = num;
+            }
+        }
+
+        int left = min;
+        int right = max;
+        while (left < right) {
+            // shift middle to the left (smaller) because we are finding min speed
+            int middle = Math.floorDiv(left + right, 2);
+            int timeTaken = minEatingSpeedHelper(piles, middle);
+            // if with speed=middle, it takes more time than h, increase speed
+            if (timeTaken > h) {
+                left = middle + 1;
+            // if with speed=middle, it takes less time than h, decrease speed, maybe we can go slower
+            } else if (timeTaken < h) {
+                right = middle;
+            // if with speed=middle, it takes exactly h, stop, going slower will just exceed h
+            // -> not really, the time is round up, so maybe going lower can still produce same div,resulting in that same time
+            // -> decrease
+            } else if (timeTaken == h) {
+                right = middle;
+            }
+        }
+
+        return left;
+    }
+
 }

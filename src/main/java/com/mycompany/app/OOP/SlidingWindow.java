@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class SlidingWindow {
+    // https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
     public int maxProfit(int[] prices) {
         int left = 0;
         int right = left + 1;
@@ -27,6 +28,7 @@ public class SlidingWindow {
         return maxProfit;
     }
 
+    // https://leetcode.com/problems/longest-substring-without-repeating-characters/description/
     public int lengthOfLongestSubstring(String s) {
         Map<Character, Integer> seen = new HashMap<>();
 
@@ -63,6 +65,7 @@ public class SlidingWindow {
         return max;
     }
 
+    // https://leetcode.com/problems/longest-repeating-character-replacement/description/
     public int characterReplacement(String s, int k) {
 
         Map<Character, Integer> freqTable = new HashMap<>();
@@ -108,6 +111,7 @@ public class SlidingWindow {
         return maxLength;
     }
 
+    // https://leetcode.com/problems/permutation-in-string/description/
     public boolean checkInclusion(String s1, String s2) {
         // efficiency can be improved by using freqTable instead
         int left = 0;

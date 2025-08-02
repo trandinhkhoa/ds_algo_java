@@ -1,6 +1,5 @@
 package com.mycompany.app.OOP;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class BookingApp {
@@ -28,6 +27,7 @@ public class BookingApp {
     }
 
     public void cancel(String patientId, String doctorId, Timeslot timeslot) {
+
 
     }
 }
