@@ -65,7 +65,7 @@ public class LinkedList {
         ListNode slow = head;
         ListNode fast = head;
         // i used to make a mistake where i check fast.next != null inside the loop, resulting in the middle point being shifted 1 position to the right incase the length is odd
-        // this will make the merge not always ending on the last element of the 2nd half
+        // this will make the merge not always end on the last element of the 2nd half
         while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;

@@ -8,25 +8,24 @@ import java.util.List;
 import java.util.Set;
 
 public class TwoPointers {
+    // https://leetcode.com/problems/valid-palindrome/
     public boolean isPalindrome(String s) {
-        String lowercaseS = s.toLowerCase();
-        String cleanS = lowercaseS.replaceAll("[^a-z0-9]", "");
-        int left = 0;
-        int right = cleanS.length() - 1;
-        while (left < right) {
-            if (cleanS.charAt(left) != cleanS.charAt(right)) {
+        String cleanStr = s.replaceAll("[^0-9A-Za-z]", "");
+        cleanStr = cleanStr.toLowerCase();
+        int leftPointer = 0;
+        int rightPointer = cleanStr.length()-1;
+        while (leftPointer < rightPointer) {
+            if (cleanStr.charAt(leftPointer) != cleanStr.charAt(rightPointer)) {
                 return false;
-            } else {
-               left++;
-               right--;
             }
+            leftPointer++;
+            rightPointer--;
         }
         return true;
     }
-
+    // https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/
     public int[] twoSum(int[] numbers, int target) {
-        int left = 0;
-        int right = numbers.length - 1;
+        int left = 0, right = numbers.length - 1;
         while (left < right) {
             int sum = numbers[left] + numbers[right];
             if (sum < target) {
@@ -40,42 +39,60 @@ public class TwoPointers {
         return null;
     }
 
+    // https://leetcode.com/problems/3sum/
     public List<List<Integer>> threeSum(int[] nums) {
         Arrays.sort(nums);
+        List<List<Integer>> tripletsList = new ArrayList<>();
 
-        List<List<Integer>> listOfResults = new ArrayList<>();
-        // iterate through nums, with each elem being a target for 2sum
-        for (int indexTarget = 0; indexTarget < nums.length - 2; indexTarget++) {
-            // make sure to not process 2 targets with the same values
-            if (indexTarget > 0 && nums[indexTarget] == nums[indexTarget -1]) {
+        for (int i = 0; i < nums.length-2; i++) {
+            if (i > 0 && nums[i] == nums[i-1]) {
                 continue;
             }
-            // 2sum for the right side of the target
-            int target = - nums[indexTarget];
-            int left = indexTarget + 1;
+            int left = i+1;
             int right = nums.length - 1;
+            int target = 0 - nums[i];
+
+            List<Integer> triplet = new ArrayList<>();
             while (left < right) {
-                int sum = nums[left] + nums[right];
-                if (sum < target) {
+                if (nums[left] + nums[right] < target) {
                     left++;
-                } else if (sum > target) {
+                } else if (nums[left] + nums[right] > target) {
                     right--;
                 } else {
-                    listOfResults.add(List.of(-target, nums[left], nums[right]));
+                    triplet.add(nums[i]);
+                    triplet.add(nums[left]);
+                    triplet.add(nums[right]);
+                    tripletsList.add(triplet);
+                    triplet = new ArrayList<>();
                     left++;
-                    // for the same target, make sure to not process twice the same value for left
                     while (left < nums.length && nums[left] == nums[left-1]) {
                         left++;
                     }
                     right--;
-                    // for the same target, make sure to not process twice the same value for right
-                    while (right > left && nums[right] == nums[right+1]) {
+                    while (right > -1 && nums[right] == nums[right+1]) {
                         right--;
                     }
                 }
             }
-
         }
-        return listOfResults;
+        return tripletsList;
+    }
+
+    // https://leetcode.com/problems/container-with-most-water/
+    public int maxArea(int[] height) {
+        int left = 0;
+        int right = height.length - 1;
+        int max = 0;
+        while (left < right) {
+            int shorterEdge = (height[left] < height[right]) ? height[left] : height[right];
+            int area = shorterEdge * (right - left);
+            max = (area > max) ? area : max;
+            if (height[left] > height[right]) {
+                right--;
+            } else {
+                left++;
+            }
+        }
+        return max;
     }
 }

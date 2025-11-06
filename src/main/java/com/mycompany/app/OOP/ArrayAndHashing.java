@@ -216,4 +216,74 @@ public class ArrayAndHashing {
         }
         return result;
     }
+
+    // valid sudoku
+    // https://leetcode.com/problems/valid-sudoku/
+    public boolean isValidSudoku(char[][] board) {
+        Set<Character> validChars = new HashSet<>(Arrays.asList('1','2','3','4','5','6','7','8','9','0'));
+        for (int i = 0; i < board.length; i++){
+            Set<Character> seenChars = new HashSet<>();
+            for (int j = 0; j < board[i].length; j++) {
+                if (board[i][j] != '.') {
+                    if (!validChars.contains(board[i][j]) || seenChars.contains(board[i][j])) {
+                        return false;
+                    }
+                    seenChars.add(board[i][j]);
+                }
+            }
+        }
+        for (int j = 0; j < board[0].length; j++){
+            Set<Character> seenChars = new HashSet<>();
+            for (int i = 0; i < board.length; i++) {
+                if (board[i][j] != '.') {
+                    if (!validChars.contains(board[i][j]) || seenChars.contains(board[i][j])) {
+                        return false;
+                    }
+                    seenChars.add(board[i][j]);
+                }
+            }
+        }
+        // move by block of 3x3
+        for (int i = 0; i < board.length; i = i + 3){
+            for (int j = 0; j < board[0].length; j = j + 3) {
+                // check inside the 3x3 block
+                Set<Character> seenChars = new HashSet<>();
+                for (int ii = i; ii < i + 3; ii++) {
+                    for (int jj = j; jj < j + 3; jj++) {
+                        if (board[ii][jj] != '.') {
+                            if (!validChars.contains(board[ii][jj]) || seenChars.contains(board[ii][jj])) {
+                                return false;
+                            }
+                        }
+                        seenChars.add(board[ii][jj]);
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    // https://leetcode.com/problems/longest-consecutive-sequence/description/
+    public int longestConsecutive(int[] nums) {
+        int longest = 0;
+        Set<Integer> numsSet = new HashSet<>();
+        for (int num : nums) {
+            numsSet.add(num);
+        }
+        for (int num : numsSet) {
+            // ignore if not start of seq
+            if (numsSet.contains(num - 1)) {
+                continue;
+            }
+            int currentLength = 0;
+            int next = num;
+            while (numsSet.contains(next)) {
+                currentLength++;
+                next++;
+            }
+            longest = (currentLength > longest) ? currentLength : longest;
+        }
+        return longest;
+    }
+
 }
